@@ -28,6 +28,11 @@
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="icon" type="image/png" href="/logo.png" />
 
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://phdsveteriner.com.tr/" /> 
@@ -66,8 +71,8 @@
     },
     "geo": {
         "@type": "GeoCoordinates",
-        "latitude": 36.832205,
-        "longitude": 30.606708
+        "latitude": 36.8533637,
+        "longitude": 30.6155159
     },
     "openingHoursSpecification": [
         {
@@ -180,13 +185,13 @@
         </a>
         <div class="flex items-center gap-3 md:order-2">
             <div class="flex items-center gap-2 mr-2">
-                <button onclick="changeLanguage('tr')" class="text-sm font-semibold text-primary focus:outline-none">TR</button>
+                <button id="lang-btn-tr" onclick="changeLanguage('tr')" class="text-sm font-bold text-primary focus:outline-none" aria-pressed="true">TR</button>
                 <span class="text-gray-300 text-sm">|</span>
-                <button onclick="changeLanguage('en')" class="text-sm font-semibold hover:text-primary transition-colors focus:outline-none">EN</button>
+                <button id="lang-btn-en" onclick="changeLanguage('en')" class="text-sm font-semibold text-text-muted hover:text-primary transition-colors focus:outline-none" aria-pressed="false">EN</button>
                 <span class="text-gray-300 text-sm">|</span>
-                <button onclick="changeLanguage('ru')" class="text-sm font-semibold hover:text-primary transition-colors focus:outline-none">RU</button>
+                <button id="lang-btn-ru" onclick="changeLanguage('ru')" class="text-sm font-semibold text-text-muted hover:text-primary transition-colors focus:outline-none" aria-pressed="false">RU</button>
             </div>
-            <button data-collapse-toggle="navbar-default" type="button" class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-text-muted rounded-lg md:hidden hover:bg-gray-100">
+            <button data-collapse-toggle="navbar-default" type="button" aria-label="Menüyü aç/kapat" aria-expanded="false" class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-text-muted rounded-lg md:hidden hover:bg-gray-100">
                 <svg class="w-5 h-5" fill="none" viewBox="0 0 17 14"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 1h15M1 7h15M1 13h15"/></svg>
             </button>
         </div>
@@ -207,11 +212,11 @@
     <section id="hero" class="relative mt-20 py-20 lg:py-32 overflow-hidden min-h-[calc(100vh-5rem)] flex items-center bg-cover bg-top hero-bg">
       <div class="absolute inset-0 bg-gray-900/60 z-0"></div>
       <div class="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8 relative z-10 w-full text-center">
-          <h1 id="hero-title" class="text-4xl font-extrabold text-white sm:text-6xl animate-fade-in"><span class="text-primary block text-xl sm:text-2xl font-bold uppercase tracking-wider mb-2">Antalya Liman Veteriner Kliniği</span>Dostlarımız İçin <br><span class='text-primary'>En İyisi</span></h1>
+          <h1 id="hero-title" class="text-4xl font-extrabold text-white sm:text-6xl animate-fade-in"><span class="text-sky-200 block text-xl sm:text-2xl font-bold uppercase tracking-wider mb-2">Antalya Liman Veteriner Kliniği</span>Dostlarımız İçin <br><span class='text-sky-200'>En İyisi</span></h1>
           <p id="hero-subtitle" class="mt-6 text-lg text-gray-200 animate-fade-in">PhD's Veteriner Kliniği, Uzm.Dr. Soner Çağatay tarafından yönetilen, modern ve güvenilir veteriner hizmetleri sunan bir kliniktir. Evcil hayvanlarınızın sağlığı ve mutluluğu için en iyi bakımı sağlamak için buradayız.</p>
           <div class="mt-10 flex items-center justify-center gap-x-6 animate-fade-in">
             <a id="hero-cta" href="#services" class="rounded-md bg-primary px-3.5 py-2.5 text-sm font-semibold text-white shadow-lg hover:bg-secondary transition-all transform hover:-translate-y-1">Hizmetleri Keşfet</a>
-            <a href="#contact" class="text-sm font-semibold text-white hover:text-primary transition-colors">
+            <a href="#contact" class="text-sm font-semibold text-white hover:text-sky-200 transition-colors">
                <span id="hero-contact-text">Bize Ulaşın</span> <span aria-hidden="true">&rarr;</span>
             </a>
           </div>
@@ -228,7 +233,7 @@
         <div id="services-grid" class="grid grid-cols-1 gap-y-12 sm:grid-cols-2 sm:gap-x-6 lg:grid-cols-3 lg:gap-x-8">
             <div class="group relative bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition-all border border-gray-100 hover:border-primary/20">
                 <div class="inline-flex items-center justify-center p-3 bg-primary/10 rounded-xl text-4xl mb-6 group-hover:scale-110 transition-transform">🩺</div>
-                <h3 class="text-xl font-semibold text-text-main mb-3 group-hover:text-primary transition-colors">Kedi ve köpeklerde Travma ve kırık yönetimi</h3>
+                <h3 class="text-xl font-semibold text-text-main mb-3 group-hover:text-primary transition-colors">Kedi ve Köpeklerde Travma ve Kırık Yönetimi</h3>
                 <p class="text-text-muted leading-relaxed">Travma sonucu yaralanmış ve hatta kırık oluşan kedi ve köpeklerin travma öncesi fonksiyonel hallerine kavuşması önemlidir. Sürecin iyi yönetilememesi ve yanlış uygulamalar kemik ve yumuşak doku enfeksiyonlarına neden olur. İyileşme süresi uzar ve uzuv kaybı gibi istenmeyen durumlarla sonuçlanabilir.</p>
                 <div class="mt-4 pt-4 border-t border-gray-100">
                     <a href="/hizmetler/kedi-kopek-kirik-travma-cerrahisi/" class="text-sm font-semibold text-primary hover:underline inline-flex items-center gap-1">Kırık Tedavisi Detayları &rarr;</a>
@@ -237,12 +242,12 @@
             <div class="group relative bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition-all border border-gray-100 hover:border-primary/20">
                 <div class="inline-flex items-center justify-center p-3 bg-primary/10 rounded-xl text-4xl mb-6 group-hover:scale-110 transition-transform">✂️</div>
                 <h3 class="text-xl font-semibold text-text-main mb-3 group-hover:text-primary transition-colors">Kısırlaştırma Hizmetleri</h3>
-                <p class="text-text-muted leading-relaxed">Kedi ve köpeklerde kısırlaştırma önemli cerrahi bir operasyondur ve hafife alınmamalıdır. Operasyonun önemli komplikasyonları arasında dişilerde karında yumurta ( Ovarium ) parçası kalması hem kızgınlığın devam etmesine hem de sonrasında enfeksiyonlara neden olmaktadır. Erkek kedi ve köpeklerde ise testislerden birinin kasık kanalında ( inguinal kanal ) sıkışması ya da keseye inmeyerek karın içinde kalması operasyonu zorlaştırır.</p>
+                <p class="text-text-muted leading-relaxed">Kedi ve köpeklerde kısırlaştırma önemli cerrahi bir operasyondur ve hafife alınmamalıdır. Operasyonun önemli komplikasyonları arasında dişilerde karında yumurta (ovarium) parçası kalması hem kızgınlığın devam etmesine hem de sonrasında enfeksiyonlara neden olmaktadır. Erkek kedi ve köpeklerde ise testislerden birinin kasık kanalında (inguinal kanal) sıkışması ya da keseye inmeyerek karın içinde kalması operasyonu zorlaştırır.</p>
             </div>
             <div class="group relative bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition-all border border-gray-100 hover:border-primary/20">
                 <div class="inline-flex items-center justify-center p-3 bg-primary/10 rounded-xl text-4xl mb-6 group-hover:scale-110 transition-transform">💉</div>
-                <h3 class="text-xl font-semibold text-text-main mb-3 group-hover:text-primary transition-colors">Koruyucu hekimlik ve danışmanlık</h3>
-                <p class="text-text-muted leading-relaxed">Aşı ve etkili paraziter uygulamalar kedi ve köpeklerinizi bir çok hastalıktan korur. Ayrıca hayvandan insana geçen zoonotik hastalıklar bu uygulamalar ile engellenir.</p>
+                <h3 class="text-xl font-semibold text-text-main mb-3 group-hover:text-primary transition-colors">Koruyucu Hekimlik ve Danışmanlık</h3>
+                <p class="text-text-muted leading-relaxed">Aşı ve etkili paraziter uygulamalar kedi ve köpeklerinizi birçok hastalıktan korur. Ayrıca hayvandan insana geçen zoonotik hastalıklar bu uygulamalar ile engellenir.</p>
             </div>
             <div class="group relative bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition-all border border-gray-100 hover:border-primary/20">
                 <div class="inline-flex items-center justify-center p-3 bg-primary/10 rounded-xl text-4xl mb-6 group-hover:scale-110 transition-transform">🩹</div>
@@ -261,7 +266,7 @@
             </div>
             <div class="group relative bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition-all border border-gray-100 hover:border-primary/20">
                 <div class="inline-flex items-center justify-center p-3 bg-primary/10 rounded-xl text-4xl mb-6 group-hover:scale-110 transition-transform">🦴</div>
-                <h3 class="text-xl font-semibold text-text-main mb-3 group-hover:text-primary transition-colors">Kedi ve köpeklerde topallık yönetimi</h3>
+                <h3 class="text-xl font-semibold text-text-main mb-3 group-hover:text-primary transition-colors">Kedi ve Köpeklerde Topallık Yönetimi</h3>
                 <p class="text-text-muted leading-relaxed">Kedi ve özellikle köpeklerde sıkça gördüğümüz ve topallığa neden olan diz kapağı çıkığı, çapraz bağ kopukları, kalça eklemi displazisi, eklem kireçlenmeleri gibi genetik ve gelişimsel hastalıkların tanı ve tedavisi.</p>
                 <div class="mt-4 pt-4 border-t border-gray-100 flex flex-wrap gap-3">
                     <a href="/hizmetler/kopek-capraz-bag-tto-ameliyati/" class="text-sm font-semibold text-primary hover:underline inline-flex items-center gap-1">Çapraz Bağ & TTO &rarr;</a>
@@ -270,17 +275,17 @@
             </div>
             <div class="group relative bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition-all border border-gray-100 hover:border-primary/20">
                 <div class="inline-flex items-center justify-center p-3 bg-primary/10 rounded-xl text-4xl mb-6 group-hover:scale-110 transition-transform">🧠</div>
-                <h3 class="text-xl font-semibold text-text-main mb-3 group-hover:text-primary transition-colors">Sinir cerrahisi</h3>
-                <p class="text-text-muted leading-relaxed">Boyun, sırt ve bel omurgası disk fıtıkları, sinir sistemi ile ilgili tümör cerrahisi, omurga kırıkları gibi komplike prosedürlerin tanı ve tadavisi.</p>
+                <h3 class="text-xl font-semibold text-text-main mb-3 group-hover:text-primary transition-colors">Sinir Cerrahisi</h3>
+                <p class="text-text-muted leading-relaxed">Boyun, sırt ve bel omurgası disk fıtıkları, sinir sistemi ile ilgili tümör cerrahisi, omurga kırıkları gibi komplike prosedürlerin tanı ve tedavisi.</p>
             </div>
             <div class="group relative bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition-all border border-gray-100 hover:border-primary/20">
                 <div class="inline-flex items-center justify-center p-3 bg-primary/10 rounded-xl text-4xl mb-6 group-hover:scale-110 transition-transform">🩹</div>
-                <h3 class="text-xl font-semibold text-text-main mb-3 group-hover:text-primary transition-colors">Ağız, burun ve kulak bölgesi cerrahisi</h3>
+                <h3 class="text-xl font-semibold text-text-main mb-3 group-hover:text-primary transition-colors">Ağız, Burun ve Kulak Bölgesi Cerrahisi</h3>
                 <p class="text-text-muted leading-relaxed">Alt ve üst çene kırıkları, ağız bölgesi tümör cerrahisi, basık burunlu kedi ve köpeklerde üst solunum yolu cerrahileri (Rhinoplasty, Frontal sinüs ve Nasal kavite operasyonları), bulla osteotomisi ve total kulak yolu ablasyonu.</p>
             </div>
             <div class="group relative bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition-all border border-gray-100 hover:border-primary/20">
                 <div class="inline-flex items-center justify-center p-3 bg-primary/10 rounded-xl text-4xl mb-6 group-hover:scale-110 transition-transform">🩺</div>
-                <h3 class="text-xl font-semibold text-text-main mb-3 group-hover:text-primary transition-colors">Kedi ve köpeklerde travma sonrası rehabilitasyon</h3>
+                <h3 class="text-xl font-semibold text-text-main mb-3 group-hover:text-primary transition-colors">Kedi ve Köpeklerde Travma Sonrası Rehabilitasyon</h3>
                 <p class="text-text-muted leading-relaxed">Travma sonrası iyileşme sürecinde fizik tedavi, hidroterapi ve diğer rehabilitasyon hizmetleri.</p>
                 <div class="mt-4 pt-4 border-t border-gray-100">
                     <a href="/hizmetler/veteriner-fizik-tedavi-rehabilitasyon/" class="text-sm font-semibold text-primary hover:underline inline-flex items-center gap-1">Fizik Tedavi Modaliteleri &rarr;</a>
@@ -331,6 +336,12 @@
             </div>
           </div>
         </div>
+        <div class="mt-12 text-center">
+          <a id="leave-review-btn" href="https://www.google.com/maps/place/PhD's+Veteriner+Klini%C4%9Fi+Antalya+Uzm.Dr.+Soner+%C3%87a%C4%9Fatay/@36.8533637,30.612941,17z/data=!3m1!4b1!4m6!3m5!1s0x14c393244cb1327f:0xb1c293ef9f3f841b!8m2!3d36.8533637!4d30.6155159!16s%2Fg%2F11ys20xnr4" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-white text-sm font-semibold hover:bg-secondary transition-all shadow-md">
+            <span aria-hidden="true">⭐</span>
+            <span id="reviews-cta-text">Google'da Bizi Değerlendirin</span>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -342,10 +353,10 @@
                 </div>
                 <div>
                     <h2 id="about-title" class="text-3xl font-bold text-text-main mb-4">Hekimimiz Hakkında</h2>
-                    <h3 id="about-name" class="text-xl font-semibold text-primary mb-6">Uzm.Dr. Soner Çağatay</h3>
-                    <p id="about-bio" class="text-lg text-text-muted leading-relaxed">Ankara Üniversitesi veteriner fakültesi’nden 2003 yılında mezun oldum. Aynı üniversitede 2006 yılında cerrahi anabilim dalında uzmanlık eğitimine başladım. 2007 yılında travmatoloji ve ortopedik cerrahi bilim dalına kadrolu asistan olarak atandım. Dr. Soner Çağatay olarak 2009 yılında bilim uzmanı 2015 yılında veteriner cerrahi doktoru ünvanını aldım. Bu süre içinde cerrahi operasyonları bizzat gerçekleştirdiğim ve cerrahi operasyon bilgisi anlamında yüksek tecrübeye sahibi oldum. Yine bu süre zarfında Almanya, Hollanda ve daha bir çok ülkede klinik ve bilimsel çalışmalara katıldım. Berlin Freie üniversitende Medical Training kursuna dahil oldum ve küçük hayvan cerrahi alanında bilgi ve becerilerini arttırdım. Doktora sonrası Ankara üniversitesinde post doktoral proje ve çalışmalar yürüttüm. 2017 yılında KKTC Yakın Doğu Üniversitesi’ne geçiş yaparak bilgi ve becerilerinimi Kıbrıslı hekim adayları arkadaşlarımız ile paylaştım. Aktif olarak cerrahi operasyonları yöneterek lisans düzeyinde travmatoloji ve ortopedik cerrahi dersini hem İngilizce hem de Türkçe olarak verdim. Veteriner Hekim Uzm. Dr. Soner Çağatay olarak 20 seneyi aşkın mesleki tecrübem ile PhD’s Veteriner Kliniği Antalya Liman mahalle’sinde hizmet vermeye devam ediyorum.</p>
+                    <h3 id="about-name" class="text-xl font-semibold text-primary mb-6">Uzm. Dr. Soner Çağatay</h3>
+                    <p id="about-bio" class="text-lg text-text-muted leading-relaxed">Ankara Üniversitesi Veteriner Fakültesi’nden 2003 yılında mezun oldum. Aynı üniversitede 2006 yılında Cerrahi Anabilim Dalı’nda uzmanlık eğitimine başladım. 2007 yılında Travmatoloji ve Ortopedik Cerrahi Bilim Dalı’na kadrolu asistan olarak atandım. 2009 yılında bilim uzmanı, 2015 yılında ise veteriner cerrahi doktoru (PhD) unvanını aldım. Bu süre içinde cerrahi operasyonları bizzat gerçekleştirerek yüksek düzeyde deneyim kazandım. Yine bu dönemde Almanya, Hollanda ve birçok ülkede klinik ve bilimsel çalışmalara katıldım; Berlin Freie Üniversitesi’nde Medical Training kursuna dahil olarak küçük hayvan cerrahisi alanındaki bilgi ve becerilerimi geliştirdim. Doktora sonrasında Ankara Üniversitesi’nde doktora sonrası (post-doktoral) proje ve çalışmalar yürüttüm. 2017 yılında KKTC Yakın Doğu Üniversitesi’ne geçiş yaparak bilgi ve becerilerimi veteriner hekim adaylarıyla paylaştım; aktif olarak cerrahi operasyonları yönetirken lisans düzeyinde Travmatoloji ve Ortopedik Cerrahi dersini hem İngilizce hem de Türkçe olarak verdim. Uzm. Dr. Soner Çağatay olarak 20 seneyi aşkın mesleki tecrübem ile Antalya Konyaaltı Liman Mahallesi’ndeki PhD’s Veteriner Kliniği’nde hizmet vermeye devam ediyorum.</p>
                     <div class="mt-6">
-                        <a href="/hakkimizda/uzm-dr-soner-cagatay/" class="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-white rounded-xl text-sm font-semibold hover:bg-secondary transition-all shadow-md">
+                        <a id="about-cv-link" href="/hakkimizda/uzm-dr-soner-cagatay/" class="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-white rounded-xl text-sm font-semibold hover:bg-secondary transition-all shadow-md">
                             Hekim Özgeçmişi & Bilimsel Yayınları &rarr;
                         </a>
                     </div>
@@ -525,10 +536,10 @@
           <div>
             <h2 id="contact-title" class="text-3xl font-bold text-text-main sm:text-4xl mb-6">İletişime Geçin</h2>
             <dl class="space-y-6 text-base text-text-main">
-              <div class="flex items-start">📍<dd id="contact-address" class="ml-4">Liman, 13. Sk. No:8/1, 07130 Merkez/Antalya, Türkiye</dd></div>
-              <div class="flex items-center">📞<dd id="contact-phone" class="ml-4 font-semibold text-primary"><a href="tel:+905332264773" class="hover:underline">+90 (533) 226 47 73</a></dd></div>
-              <div class="flex items-center">✉️<dd id="contact-email" class="ml-4"><a href="mailto:sonercagatay@hotmail.com" class="hover:text-primary transition-colors font-semibold">sonercagatay@hotmail.com</a></dd></div>
-              <div class="flex items-start">🕒
+              <div class="flex items-start"><span aria-hidden="true">📍</span><dt class="sr-only">Adres</dt><dd id="contact-address" class="ml-4">Liman, 13. Sk. No:8/1, 07130 Merkez/Antalya, Türkiye</dd></div>
+              <div class="flex items-center"><span aria-hidden="true">📞</span><dt class="sr-only">Telefon</dt><dd id="contact-phone" class="ml-4 font-semibold text-primary"><a href="tel:+905332264773" class="hover:underline">+90 (533) 226 47 73</a></dd></div>
+              <div class="flex items-center"><span aria-hidden="true">✉️</span><dt class="sr-only">E-posta</dt><dd id="contact-email" class="ml-4"><a href="mailto:sonercagatay@hotmail.com" class="hover:text-primary transition-colors font-semibold">sonercagatay@hotmail.com</a></dd></div>
+              <div class="flex items-start"><span aria-hidden="true">🕒</span>
                 <div class="ml-4">
                     <dt id="hours-title" class="font-semibold mb-1">Çalışma Saatleri</dt>
                     <dd class="text-text-muted">
@@ -562,7 +573,7 @@
 
     <footer class="bg-surface border-t border-gray-100 py-8">
       <div class="max-w-screen-xl mx-auto px-4 text-center">
-        <span class="text-sm text-text-muted">© <span id="current-year">2026</span> <span id="footer-brand" class="font-semibold text-primary">PhD's Veteriner Kliniği</span>. Tüm Hakları Saklıdır.</span>
+        <span class="text-sm text-text-muted">© <span id="current-year">2026</span> <span id="footer-brand" class="font-semibold text-primary">PhD's Veteriner Kliniği</span>. <span id="footer-rights">Tüm Hakları Saklıdır.</span></span>
       </div>
     </footer>
 

@@ -26,7 +26,7 @@
     "contact": "Contact"
   },
   "hero": {
-    "title": "The Best for <br><span class='text-primary'>Our Friends</span>",
+    "title": "<span class=\"text-sky-200 block text-xl sm:text-2xl font-bold uppercase tracking-wider mb-2\">Antalya Liman Veterinary Clinic</span>The Best for <br><span class='text-sky-200'>Our Friends</span>",
     "subtitle": "PhD's Veterinary Clinic, managed by Specialist Dr. Soner Çağatay, is a clinic that offers modern and reliable veterinary services. We are here to provide the best care for the health and happiness of your pets.",
     "ctaText": "Discover Services",
     "ctaLink": "#services"
@@ -37,13 +37,19 @@
     "items": [
       {
         "icon": "🩺",
-        "title": "Trauma and fracture management",
-        "desc": "It is crucial for cats and dogs injured by trauma to regain their pre-trauma functional state. Poor management of the process leads to bone and soft tissue infections (osteomyelitis). Healing time prolongs and may result in unwanted outcomes like limb loss."
+        "title": "Trauma and Fracture Management",
+        "desc": "It is crucial for cats and dogs injured by trauma to regain their pre-trauma functional state. Poor management of the process leads to bone and soft tissue infections (osteomyelitis). Healing time prolongs and may result in unwanted outcomes like limb loss.",
+        "links": [
+          {
+            "label": "Fracture Treatment Details",
+            "href": "/hizmetler/kedi-kopek-kirik-travma-cerrahisi/"
+          }
+        ]
       },
       {
         "icon": "✂️",
         "title": "Spaying and Neutering Services",
-        "desc": "Neutering is a major surgical operation. Complications include Ovarian Remnant Syndrome in females causing continued heat and infection. in males, undescended testicles (cryptorchidism) in the inguinal canal or abdomen make the operation more complex."
+        "desc": "Neutering is a major surgical operation. Complications include Ovarian Remnant Syndrome in females causing continued heat and infection. In males, undescended testicles (cryptorchidism) in the inguinal canal or abdomen make the operation more complex."
       },
       {
         "icon": "💉",
@@ -67,8 +73,18 @@
       },
       {
         "icon": "🦴",
-        "title": "Lameness management",
-        "desc": "Diagnosis and treatment of genetic and developmental diseases causing lameness such as patellar luxation, cruciate ligament ruptures, hip dysplasia, and joint calcification."
+        "title": "Lameness Management",
+        "desc": "Diagnosis and treatment of genetic and developmental diseases causing lameness such as patellar luxation, cruciate ligament ruptures, hip dysplasia, and joint calcification.",
+        "links": [
+          {
+            "label": "Cruciate Ligament & TTO",
+            "href": "/hizmetler/kopek-capraz-bag-tto-ameliyati/"
+          },
+          {
+            "label": "Patellar Luxation",
+            "href": "/hizmetler/patella-luksasyonu-tedavisi/"
+          }
+        ]
       },
       {
         "icon": "🧠",
@@ -82,8 +98,14 @@
       },
       {
         "icon": "🩺",
-        "title": "Post-traumatic rehabilitation",
-        "desc": "Physical therapy, hydrotherapy, and other rehabilitation services during the post-trauma recovery process."
+        "title": "Post-Traumatic Rehabilitation",
+        "desc": "Physical therapy, hydrotherapy, and other rehabilitation services during the post-trauma recovery process.",
+        "links": [
+          {
+            "label": "Physiotherapy Modalities",
+            "href": "/hizmetler/veteriner-fizik-tedavi-rehabilitasyon/"
+          }
+        ]
       }
     ]
   },

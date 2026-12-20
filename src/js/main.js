@@ -1,15 +1,46 @@
 import '../css/style.css';
 
 // --- AYARLAR VE DEĞİŞKENLER ---
-let currentLang = localStorage.getItem('siteLang') || 'tr';
+const SUPPORTED_LANGS = ['tr', 'en', 'ru'];
+const DEFAULT_WA_NUMBER = '905332264773';
+const DEFAULT_IG_LINK = 'https://www.instagram.com/sonercagatayofficial/';
+const DEFAULT_WA_MESSAGE = 'Merhaba, randevu almak istiyorum.';
 
-// --- DİL DEĞİŞTİRME FONKSİYONU ---
-window.changeLanguage = function(lang) {
-  if (currentLang === lang) return;
-  currentLang = lang;
-  localStorage.setItem('siteLang', lang);
+const isHomePage = Boolean(document.getElementById('services-grid'));
 
-  // Statik Metin Çevirileri (Menü ve Rozetler)
+function getInitialLang() {
+  const params = new URLSearchParams(window.location.search);
+  const urlLang = params.get('lang');
+  if (urlLang && SUPPORTED_LANGS.includes(urlLang)) {
+    return urlLang;
+  }
+  const storedLang = localStorage.getItem('siteLang');
+  if (storedLang && SUPPORTED_LANGS.includes(storedLang)) {
+    return storedLang;
+  }
+  return 'tr';
+}
+
+let currentLang = isHomePage ? getInitialLang() : 'tr';
+
+// --- DİL ARAYÜZÜ GÜNCELLEME ---
+function updateLangUI(lang) {
+  document.documentElement.lang = lang;
+
+  SUPPORTED_LANGS.forEach(code => {
+    const btn = document.getElementById(`lang-btn-${code}`);
+    if (!btn) return;
+    if (code === lang) {
+      btn.classList.add('text-primary', 'font-bold');
+      btn.classList.remove('text-text-muted');
+      btn.setAttribute('aria-pressed', 'true');
+    } else {
+      btn.classList.remove('text-primary', 'font-bold');
+      btn.classList.add('text-text-muted');
+      btn.setAttribute('aria-pressed', 'false');
+    }
+  });
+
   if (lang === 'en') {
     updateElement('nav-home', 'Home');
     updateElement('nav-services', 'Services');
@@ -18,10 +49,11 @@ window.changeLanguage = function(lang) {
     updateElement('nav-publications', 'Academic');
     updateElement('nav-faq', 'FAQ');
     updateElement('nav-contact', 'Contact');
-    
+
     updateElement('hero-contact-text', 'Contact Us');
     updateElement('about-badge', 'Expert Surgeon');
-    updateElement('reviews-cta-text', 'Rate Us');
+    updateElement('about-cv-link', 'Doctor CV & Scientific Publications →');
+    updateElement('reviews-cta-text', 'Review Us on Google');
     updateElement('reviews-loading-text', 'Loading reviews...');
     updateElement('footer-rights', 'All Rights Reserved.');
   } else if (lang === 'ru') {
@@ -35,7 +67,8 @@ window.changeLanguage = function(lang) {
 
     updateElement('hero-contact-text', 'Связаться с нами');
     updateElement('about-badge', 'Опытный хирург');
-    updateElement('reviews-cta-text', 'Оцените нас');
+    updateElement('about-cv-link', 'Резюме врача и научные публикации →');
+    updateElement('reviews-cta-text', 'Оцените нас в Google');
     updateElement('reviews-loading-text', 'Загрузка отзывов...');
     updateElement('footer-rights', 'Все права защищены.');
   } else {
@@ -49,12 +82,31 @@ window.changeLanguage = function(lang) {
 
     updateElement('hero-contact-text', 'Bize Ulaşın');
     updateElement('about-badge', 'Uzman Hekim');
-    updateElement('reviews-cta-text', 'Bizi Değerlendirin');
+    updateElement('about-cv-link', 'Hekim Özgeçmişi & Bilimsel Yayınları →');
+    updateElement('reviews-cta-text', "Google'da Bizi Değerlendirin");
     updateElement('reviews-loading-text', 'Yorumlar yükleniyor...');
     updateElement('footer-rights', 'Tüm Hakları Saklıdır.');
   }
+}
 
-  // İçeriği Yeniden Yükle
+// --- DİL DEĞİŞTİRME FONKSİYONU ---
+window.changeLanguage = function(lang) {
+  if (!SUPPORTED_LANGS.includes(lang)) return;
+  if (currentLang === lang && !isHomePage) return;
+
+  currentLang = lang;
+  localStorage.setItem('siteLang', lang);
+
+  // URL parametresini güncelle (hreflang uyumu)
+  const url = new URL(window.location.href);
+  if (lang === 'tr') {
+    url.searchParams.delete('lang');
+  } else {
+    url.searchParams.set('lang', lang);
+  }
+  window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+
+  updateLangUI(lang);
   loadContent();
 };
 
@@ -73,7 +125,6 @@ window.toggleFaq = function(index) {
 // --- İÇERİK YÜKLEME ---
 async function loadContent() {
   try {
-    // Netlify uyumlu yol
     const response = await fetch(`/data/content-${currentLang}.json`);
     const data = await response.json();
     renderPage(data);
@@ -84,13 +135,14 @@ async function loadContent() {
 
 // --- SAYFAYI ÇİZME (RENDER) ---
 function renderPage(data) {
-  // 1. Meta Bilgileri
+  // 1. Meta Bilgileri (Sadece ana sayfada)
   document.title = data.meta.title;
-  document.querySelector('meta[name="description"]').setAttribute("content", data.meta.description);
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc) metaDesc.setAttribute('content', data.meta.description);
 
   // 2. Genel Bilgiler
   updateElement('brand-name', data.general.brandName);
-  
+
   // 3. Hero Bölümü
   updateElement('hero-title', data.hero.title, true);
   updateElement('hero-subtitle', data.hero.subtitle);
@@ -100,7 +152,7 @@ function renderPage(data) {
     heroCta.href = data.hero.ctaLink;
   }
 
-  // 4. Hizmetler Bölümü (Dinamik)
+  // 4. Hizmetler Bölümü (Dinamik, alt sayfa linkleri korunur)
   updateElement('services-title', data.services.title);
   updateElement('services-subtitle', data.services.subtitle);
   const servicesGrid = document.getElementById('services-grid');
@@ -109,6 +161,15 @@ function renderPage(data) {
     data.services.items.forEach(item => {
       const card = document.createElement('div');
       card.className = "group relative bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition-all border border-gray-100 hover:border-primary/20";
+
+      let linksHtml = '';
+      if (Array.isArray(item.links) && item.links.length > 0) {
+        const anchors = item.links
+          .map(l => `<a href="${l.href}" class="text-sm font-semibold text-primary hover:underline inline-flex items-center gap-1">${l.label} &rarr;</a>`)
+          .join('');
+        linksHtml = `<div class="mt-4 pt-4 border-t border-gray-100 flex flex-wrap gap-3">${anchors}</div>`;
+      }
+
       card.innerHTML = `
         <div class="inline-flex items-center justify-center p-3 bg-primary/10 rounded-xl text-4xl mb-6 group-hover:scale-110 transition-transform">
             ${item.icon}
@@ -119,6 +180,7 @@ function renderPage(data) {
         <p class="text-text-muted leading-relaxed">
             ${item.desc}
         </p>
+        ${linksHtml}
       `;
       servicesGrid.appendChild(card);
     });
@@ -131,7 +193,7 @@ function renderPage(data) {
 
     const reviewsGrid = document.getElementById('reviews-grid');
     if (reviewsGrid && data.reviews.items) {
-      reviewsGrid.innerHTML = ''; 
+      reviewsGrid.innerHTML = '';
 
       data.reviews.items.forEach(review => {
         let starsHtml = '';
@@ -143,6 +205,7 @@ function renderPage(data) {
           }
         }
         const initials = review.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+        const reviewSourceLabel = currentLang === 'ru' ? 'Отзыв Google' : (currentLang === 'en' ? 'Google Review' : 'Google Yorumu');
 
         const card = document.createElement('div');
         card.className = "bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col h-full";
@@ -153,7 +216,7 @@ function renderPage(data) {
                 <div class="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm">${initials}</div>
                 <div class="ml-3">
                     <p class="text-sm font-semibold text-text-main">${review.name}</p>
-                    <div class="flex items-center text-xs text-text-muted"><span class="mr-1">Google Review</span></div>
+                    <div class="flex items-center text-xs text-text-muted"><span class="mr-1">${reviewSourceLabel}</span></div>
                 </div>
             </div>
         `;
@@ -175,7 +238,7 @@ function renderPage(data) {
     updateElement('about-bio', data.about.bio);
   }
 
-  // 6.5 Akademik Çalışmalar (Yeni)
+  // 6.5 Akademik Çalışmalar
   if (data.publications) {
     updateElement('publications-title', data.publications.title);
     updateElement('publications-subtitle', data.publications.subtitle);
@@ -185,8 +248,10 @@ function renderPage(data) {
       data.publications.items.forEach(pub => {
         const card = document.createElement('div');
         card.className = "bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition-all border border-gray-100 flex flex-col justify-between";
-        
-        let linkLabel = currentLang === 'ru' ? 'Посмотреть на Google Scholar' : (currentLang === 'en' ? 'View on Google Scholar' : 'Google Scholar\'da İncele');
+
+        const linkLabel = currentLang === 'ru'
+          ? 'Посмотреть на Google Scholar'
+          : (currentLang === 'en' ? 'View on Google Scholar' : "Google Scholar'da İncele");
 
         card.innerHTML = `
           <div>
@@ -200,7 +265,7 @@ function renderPage(data) {
           </div>
           <div class="mt-auto">
             <a href="${pub.link}" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-primary hover:text-secondary transition-colors inline-flex items-center gap-1">
-              ${linkLabel} <span>→</span>
+              ${linkLabel} <span>&rarr;</span>
             </a>
           </div>
         `;
@@ -209,7 +274,7 @@ function renderPage(data) {
     }
   }
 
-  // 6.6 Sıkça Sorulan Sorular (Yeni)
+  // 6.6 Sıkça Sorulan Sorular
   if (data.faq) {
     updateElement('faq-title', data.faq.title);
     updateElement('faq-subtitle', data.faq.subtitle);
@@ -219,26 +284,21 @@ function renderPage(data) {
       data.faq.items.forEach((item, index) => {
         const wrapper = document.createElement('div');
         wrapper.className = "border border-gray-100 rounded-xl bg-white overflow-hidden shadow-sm";
-        
+
         const btn = document.createElement('button');
         btn.className = "w-full text-left px-6 py-4 font-semibold text-text-main flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors focus:outline-none";
         btn.innerHTML = `
           <span>${item.question}</span>
           <span class="text-primary text-xl font-bold transition-transform duration-300" id="faq-icon-${index}">+</span>
         `;
-        
+
         const ans = document.createElement('div');
         ans.id = `faq-ans-${index}`;
         ans.className = "hidden px-6 py-4 border-t border-gray-100 text-text-muted leading-relaxed bg-gray-50/50";
         ans.innerHTML = item.answer;
 
         btn.addEventListener('click', () => {
-          const isHidden = ans.classList.toggle('hidden');
-          const icon = document.getElementById(`faq-icon-${index}`);
-          if (icon) {
-            icon.innerText = isHidden ? '+' : '−';
-            icon.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
-          }
+          window.toggleFaq(index);
         });
 
         wrapper.appendChild(btn);
@@ -252,9 +312,17 @@ function renderPage(data) {
   updateElement('contact-title', data.contact.title);
   updateElement('contact-subtitle', data.contact.subtitle);
   updateElement('contact-address', data.general.address);
-  updateElement('contact-phone', data.general.phone);
-  
-  // E-posta Adresi Obfuscation (Spam Engelleyici)
+
+  // Tıklanabilir telefon linki korunur
+  const phoneElement = document.getElementById('contact-phone');
+  if (phoneElement && data.general.phone) {
+    const cleanPhone = data.general.whatsappNumber
+      ? `+${data.general.whatsappNumber}`
+      : data.general.phone.replace(/[^\d+]/g, '');
+    phoneElement.innerHTML = `<a href="tel:${cleanPhone}" class="hover:underline">${data.general.phone}</a>`;
+  }
+
+  // E-posta Adresi
   const emailElement = document.getElementById('contact-email');
   if (emailElement && data.general.email) {
     const parts = data.general.email.split('@');
@@ -267,43 +335,40 @@ function renderPage(data) {
 
   if (data.contact.workingHours) {
     updateElement('hours-title', data.contact.workingHours.title);
-    let prefixWeekdays = (currentLang === 'ru') ? 'Будни: ' : (currentLang === 'tr' ? 'Hafta İçi: ' : '');
-    let prefixWeekend = (currentLang === 'ru') ? 'Выходные: ' : (currentLang === 'tr' ? 'Hafta Sonu: ' : '');
+    const prefixWeekdays = currentLang === 'ru' ? 'Будни: ' : (currentLang === 'en' ? 'Weekdays: ' : 'Hafta İçi: ');
+    const prefixWeekend = currentLang === 'ru' ? 'Выходные: ' : (currentLang === 'en' ? 'Weekend: ' : 'Hafta Sonu: ');
 
     updateElement('hours-weekdays', `${prefixWeekdays}${data.contact.workingHours.weekdays}`);
     updateElement('hours-weekend', `${prefixWeekend}${data.contact.workingHours.weekend}`);
   }
 
-  // 8. Harita
+  // 8. Harita (aynı URL ise yeniden yükleme yapma)
   const mapFrame = document.getElementById('google-map');
-  if (mapFrame) {
+  if (mapFrame && data.general.mapEmbed && mapFrame.getAttribute('src') !== data.general.mapEmbed) {
     mapFrame.src = data.general.mapEmbed;
   }
 
-  // 9. Sosyal Medya İkonları (Google Scholar Eklendi)
+  // 9. Sosyal Medya İkonları
   const socialContainer = document.getElementById('social-links-container');
   if (socialContainer && data.social) {
     socialContainer.innerHTML = '';
-    
-    // İkon Tanımları (SVG)
+
     const iconInsta = '<svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" clip-rule="evenodd"/></svg>';
     const iconFb = '<svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd"/></svg>';
     const iconMaps = '<svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>';
     const iconScholar = '<svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82Z"/></svg>';
 
-    // Link Kontrolleri ve Ekleme
     if (data.social.instagram) {
-        socialContainer.innerHTML += `<a href="${data.social.instagram}" target="_blank" title="Instagram" class="text-text-muted hover:text-[#E1306C] transition-colors p-2 bg-white rounded-full shadow-sm hover:shadow-md border border-gray-100 flex items-center justify-center w-10 h-10">${iconInsta}</a>`;
+      socialContainer.innerHTML += `<a href="${data.social.instagram}" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram" class="text-text-muted hover:text-[#E1306C] transition-colors p-2 bg-white rounded-full shadow-sm hover:shadow-md border border-gray-100 flex items-center justify-center w-10 h-10">${iconInsta}</a>`;
     }
     if (data.social.facebook) {
-        socialContainer.innerHTML += `<a href="${data.social.facebook}" target="_blank" title="Facebook" class="text-text-muted hover:text-[#1877F2] transition-colors p-2 bg-white rounded-full shadow-sm hover:shadow-md border border-gray-100 flex items-center justify-center w-10 h-10">${iconFb}</a>`;
+      socialContainer.innerHTML += `<a href="${data.social.facebook}" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Facebook" class="text-text-muted hover:text-[#1877F2] transition-colors p-2 bg-white rounded-full shadow-sm hover:shadow-md border border-gray-100 flex items-center justify-center w-10 h-10">${iconFb}</a>`;
     }
     if (data.social.googleMaps) {
-        socialContainer.innerHTML += `<a href="${data.social.googleMaps}" target="_blank" title="Google Maps" class="text-text-muted hover:text-[#EA4335] transition-colors p-2 bg-white rounded-full shadow-sm hover:shadow-md border border-gray-100 flex items-center justify-center w-10 h-10">${iconMaps}</a>`;
+      socialContainer.innerHTML += `<a href="${data.social.googleMaps}" target="_blank" rel="noopener noreferrer" title="Google Maps" aria-label="Google Maps" class="text-text-muted hover:text-[#EA4335] transition-colors p-2 bg-white rounded-full shadow-sm hover:shadow-md border border-gray-100 flex items-center justify-center w-10 h-10">${iconMaps}</a>`;
     }
-    // Scholar Kontrolü
     if (data.social.googleScholar) {
-        socialContainer.innerHTML += `<a href="${data.social.googleScholar}" target="_blank" title="Google Scholar" class="text-text-muted hover:text-[#4285f4] transition-colors p-2 bg-white rounded-full shadow-sm hover:shadow-md border border-gray-100 flex items-center justify-center w-10 h-10">${iconScholar}</a>`;
+      socialContainer.innerHTML += `<a href="${data.social.googleScholar}" target="_blank" rel="noopener noreferrer" title="Google Scholar" aria-label="Google Scholar" class="text-text-muted hover:text-[#4285f4] transition-colors p-2 bg-white rounded-full shadow-sm hover:shadow-md border border-gray-100 flex items-center justify-center w-10 h-10">${iconScholar}</a>`;
     }
   }
 
@@ -336,19 +401,22 @@ function addFloatingButtons(waNumber, igLink, waMessage) {
     const igBtn = document.createElement('a');
     igBtn.href = igLink;
     igBtn.target = "_blank";
+    igBtn.rel = "noopener noreferrer";
+    igBtn.setAttribute('aria-label', 'Instagram');
     igBtn.className = "bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] text-white p-3.5 rounded-full shadow-lg hover:scale-110 transition-transform flex items-center justify-center";
     igBtn.innerHTML = '<svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" clip-rule="evenodd"/></svg>';
     container.appendChild(igBtn);
   }
 
-  // Mesajı encode edip linke ekle
   const encodedMsg = waMessage ? `?text=${encodeURIComponent(waMessage)}` : '';
   const waLink = `https://wa.me/${waNumber}${encodedMsg}`;
 
   const waBtn = document.createElement('a');
   waBtn.href = waLink;
   waBtn.target = "_blank";
-  waBtn.className = "bg-[#25D366] text-white p-3.5 rounded-full shadow-lg hover:scale-110 transition-transform flex items-center justify-center animate-bounce";
+  waBtn.rel = "noopener noreferrer";
+  waBtn.setAttribute('aria-label', 'WhatsApp ile iletişime geçin');
+  waBtn.className = "bg-[#25D366] text-white p-3.5 rounded-full shadow-lg hover:scale-110 transition-transform flex items-center justify-center";
   waBtn.innerHTML = '<svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>';
   container.appendChild(waBtn);
 
@@ -361,7 +429,18 @@ function initMobileMenu() {
   const mobileMenu = document.getElementById('navbar-default');
   if (menuBtn && mobileMenu) {
     menuBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      menuBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+
+    // Menü linkine tıklandığında mobil menüyü kapat
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (!mobileMenu.classList.contains('hidden')) {
+          mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
     });
   }
 }
@@ -369,10 +448,19 @@ function initMobileMenu() {
 // --- BAŞLAT ---
 document.addEventListener('DOMContentLoaded', () => {
   initMobileMenu();
+  updateElement('current-year', new Date().getFullYear());
+
+  if (!isHomePage) {
+    addFloatingButtons(DEFAULT_WA_NUMBER, DEFAULT_IG_LINK, DEFAULT_WA_MESSAGE);
+    return;
+  }
+
+  updateLangUI(currentLang);
 
   if (currentLang === 'en' || currentLang === 'ru') {
-    changeLanguage(currentLang);
-  } else {
     loadContent();
+  } else {
+    // TR varsayılan içerik HTML içinde pre-render edildiğinden tekrar fetch / harita reload yapma
+    addFloatingButtons(DEFAULT_WA_NUMBER, DEFAULT_IG_LINK, DEFAULT_WA_MESSAGE);
   }
 });

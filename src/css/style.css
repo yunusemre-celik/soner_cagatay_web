@@ -4,16 +4,16 @@
 
 /* THEMA AYARLARI (BURAYI DEĞİŞTİR, SİTE DEĞİŞSİN) */
 :root {
-  /* Renk Paleti: Modern Kurumsal Mavi */
+  /* Renk Paleti: Modern Kurumsal Mavi (WCAG AA uyumlu) */
   --color-primary: #3d5e93;     /* Ana vurgu rengi (Butonlar, linkler) */
-  --color-secondary: #140e13;   /* İkincil renk (Hover durumları) */
+  --color-secondary: #1e3a5f;   /* İkincil renk (Hover durumları) */
   --color-accent: #f0e800;      /* Dikkat çekici öğeler (Rozetler vb.) */
   
   --color-background: #ffffff;  /* Sayfa arkaplanı */
-  --color-surface: #5c80bd;     /* Kart/Bölüm arkaplanları */
+  --color-surface: #f1f5f9;     /* Kart/Bölüm arkaplanları */
   
-  --color-text-main: #000000;   /* Ana metin rengi */
-  --color-text-muted: #000000;  /* Açıklama metinleri */
+  --color-text-main: #0f172a;   /* Ana metin rengi */
+  --color-text-muted: #475569;  /* Açıklama metinleri */
 
   /* Tipografi */
   --font-primary: 'Inter', system-ui, sans-serif;

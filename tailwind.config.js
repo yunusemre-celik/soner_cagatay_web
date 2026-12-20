@@ -2,6 +2,8 @@
 export default {
   content: [
     "./index.html",
+    "./hizmetler/**/*.html",
+    "./hakkimizda/**/*.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {

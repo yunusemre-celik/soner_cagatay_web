@@ -26,7 +26,7 @@
     "contact": "İletişim"
   },
   "hero": {
-    "title": "Dostlarımız İçin <br><span class='text-primary'>En İyisi</span>",
+    "title": "<span class=\"text-sky-200 block text-xl sm:text-2xl font-bold uppercase tracking-wider mb-2\">Antalya Liman Veteriner Kliniği</span>Dostlarımız İçin <br><span class='text-sky-200'>En İyisi</span>",
     "subtitle": "PhD's Veteriner Kliniği, Uzm.Dr. Soner Çağatay tarafından yönetilen, modern ve güvenilir veteriner hizmetleri sunan bir kliniktir. Evcil hayvanlarınızın sağlığı ve mutluluğu için en iyi bakımı sağlamak için buradayız.",
     "ctaText": "Hizmetleri Keşfet",
     "ctaLink": "#services"
@@ -37,18 +37,24 @@
     "items": [
       {
         "icon": "🩺",
-        "title": "Kedi ve köpeklerde Travma ve kırık yönetimi",
-        "desc": "Travma sonucu yaralanmış ve hatta kırık oluşan kedi ve köpeklerin travma öncesi fonksiyonel hallerine kavuşması önemlidir. Sürecin iyi yönetilememesi ve yanlış uygulamalar kemik ve yumuşak doku enfeksiyonlarına neden olur. İyileşme süresi uzar ve uzuv kaybı gibi istenmeyen durumlarla sonuçlanabilir."
+        "title": "Kedi ve Köpeklerde Travma ve Kırık Yönetimi",
+        "desc": "Travma sonucu yaralanmış ve hatta kırık oluşan kedi ve köpeklerin travma öncesi fonksiyonel hallerine kavuşması önemlidir. Sürecin iyi yönetilememesi ve yanlış uygulamalar kemik ve yumuşak doku enfeksiyonlarına neden olur. İyileşme süresi uzar ve uzuv kaybı gibi istenmeyen durumlarla sonuçlanabilir.",
+        "links": [
+          {
+            "label": "Kırık Tedavisi Detayları",
+            "href": "/hizmetler/kedi-kopek-kirik-travma-cerrahisi/"
+          }
+        ]
       },
       {
         "icon": "✂️",
         "title": "Kısırlaştırma Hizmetleri",
-        "desc": "Kedi ve köpeklerde kısırlaştırma önemli cerrahi bir operasyondur ve hafife alınmamalıdır. Operasyonun önemli komplikasyonları arasında dişilerde karında yumurta ( Ovarium ) parçası kalması hem kızgınlığın devam etmesine hem de sonrasında enfeksiyonlara neden olmaktadır. Erkek kedi ve köpeklerde ise testislerden birinin kasık kanalında ( inguinal kanal ) sıkışması ya da keseye inmeyerek karın içinde kalması operasyonu zorlaştırır."
+        "desc": "Kedi ve köpeklerde kısırlaştırma önemli cerrahi bir operasyondur ve hafife alınmamalıdır. Operasyonun önemli komplikasyonları arasında dişilerde karında yumurta (ovarium) parçası kalması hem kızgınlığın devam etmesine hem de sonrasında enfeksiyonlara neden olmaktadır. Erkek kedi ve köpeklerde ise testislerden birinin kasık kanalında (inguinal kanal) sıkışması ya da keseye inmeyerek karın içinde kalması operasyonu zorlaştırır."
       },
       {
         "icon": "💉",
-        "title": "Koruyucu hekimlik ve danışmanlık",
-        "desc": "Aşı ve etkili paraziter uygulamalar kedi ve köpeklerinizi bir çok hastalıktan korur. Ayrıca hayvandan insana geçen zoonotik hastalıklar bu uygulamalar ile engellenir."
+        "title": "Koruyucu Hekimlik ve Danışmanlık",
+        "desc": "Aşı ve etkili paraziter uygulamalar kedi ve köpeklerinizi birçok hastalıktan korur. Ayrıca hayvandan insana geçen zoonotik hastalıklar bu uygulamalar ile engellenir."
       },
       {
         "icon": "🩹",
@@ -67,23 +73,39 @@
       },
       {
         "icon": "🦴",
-        "title": "Kedi ve köpeklerde topallık yönetimi",
-        "desc": "Kedi ve özellikle köpeklerde sıkça gördüğümüz ve topallığa neden olan diz kapağı çıkığı, çapraz bağ kopukları, kalça eklemi displazisi, eklem kireçlenmeleri gibi genetik ve gelişimsel hastalıkların tanı ve tedavisi."
+        "title": "Kedi ve Köpeklerde Topallık Yönetimi",
+        "desc": "Kedi ve özellikle köpeklerde sıkça gördüğümüz ve topallığa neden olan diz kapağı çıkığı, çapraz bağ kopukları, kalça eklemi displazisi, eklem kireçlenmeleri gibi genetik ve gelişimsel hastalıkların tanı ve tedavisi.",
+        "links": [
+          {
+            "label": "Çapraz Bağ & TTO",
+            "href": "/hizmetler/kopek-capraz-bag-tto-ameliyati/"
+          },
+          {
+            "label": "Patella Çıkığı",
+            "href": "/hizmetler/patella-luksasyonu-tedavisi/"
+          }
+        ]
       },
       {
         "icon": "🧠",
-        "title": "Sinir cerrahisi",
-        "desc": "Boyun, sırt ve bel omurgası disk fıtıkları, sinir sistemi ile ilgili tümör cerrahisi, omurga kırıkları gibi komplike prosedürlerin tanı ve tadavisi."
+        "title": "Sinir Cerrahisi",
+        "desc": "Boyun, sırt ve bel omurgası disk fıtıkları, sinir sistemi ile ilgili tümör cerrahisi, omurga kırıkları gibi komplike prosedürlerin tanı ve tedavisi."
       },
       {
         "icon": "🩹",
-        "title": "Ağız, burun ve kulak bölgesi cerrahisi",
+        "title": "Ağız, Burun ve Kulak Bölgesi Cerrahisi",
         "desc": "Alt ve üst çene kırıkları, ağız bölgesi tümör cerrahisi, basık burunlu kedi ve köpeklerde üst solunum yolu cerrahileri (Rhinoplasty, Frontal sinüs ve Nasal kavite operasyonları), bulla osteotomisi ve total kulak yolu ablasyonu."
       },
       {
         "icon": "🩺",
-        "title": "Kedi ve köpeklerde travma sonrası rehabilitasyon",
-        "desc": "Travma sonrası iyileşme sürecinde fizik tedavi, hidroterapi ve diğer rehabilitasyon hizmetleri."
+        "title": "Kedi ve Köpeklerde Travma Sonrası Rehabilitasyon",
+        "desc": "Travma sonrası iyileşme sürecinde fizik tedavi, hidroterapi ve diğer rehabilitasyon hizmetleri.",
+        "links": [
+          {
+            "label": "Fizik Tedavi Modaliteleri",
+            "href": "/hizmetler/veteriner-fizik-tedavi-rehabilitasyon/"
+          }
+        ]
       }
     ]
   },
@@ -110,8 +132,8 @@
   },
   "about": {
     "title": "Hekimimiz Hakkında",
-    "name": "Uzm.Dr. Soner Çağatay",
-    "bio": "Ankara Üniversitesi veteriner fakültesi’nden 2003 yılında mezun oldum. Aynı üniversitede 2006 yılında cerrahi anabilim dalında uzmanlık eğitimine başladım. 2007 yılında travmatoloji ve ortopedik cerrahi bilim dalına kadrolu asistan olarak atandım. Dr. Soner Çağatay olarak 2009 yılında bilim uzmanı 2015 yılında veteriner cerrahi doktoru ünvanını aldım. Bu süre içinde cerrahi operasyonları bizzat gerçekleştirdiğim ve cerrahi operasyon bilgisi anlamında yüksek tecrübeye sahibi oldum. Yine bu süre zarfında Almanya, Hollanda ve daha bir çok ülkede klinik ve bilimsel çalışmalara katıldım. Berlin Freie üniversitende Medical Training kursuna dahil oldum ve küçük hayvan cerrahi alanında bilgi ve becerilerini arttırdım. Doktora sonrası Ankara üniversitesinde post doktoral proje ve çalışmalar yürüttüm. 2017 yılında KKTC Yakın Doğu Üniversitesi’ne geçiş yaparak bilgi ve becerilerinimi Kıbrıslı hekim adayları arkadaşlarımız ile paylaştım. Aktif olarak cerrahi operasyonları yöneterek lisans düzeyinde travmatoloji ve ortopedik cerrahi dersini hem İngilizce hem de Türkçe olarak verdim. Veteriner Hekim Uzm. Dr. Soner Çağatay olarak 20 seneyi aşkın mesleki tecrübem ile PhD’s Veteriner Kliniği Antalya Liman mahalle’sinde hizmet vermeye devam ediyorum."
+    "name": "Uzm. Dr. Soner Çağatay",
+    "bio": "Ankara Üniversitesi Veteriner Fakültesi’nden 2003 yılında mezun oldum. Aynı üniversitede 2006 yılında Cerrahi Anabilim Dalı’nda uzmanlık eğitimine başladım. 2007 yılında Travmatoloji ve Ortopedik Cerrahi Bilim Dalı’na kadrolu asistan olarak atandım. 2009 yılında bilim uzmanı, 2015 yılında ise veteriner cerrahi doktoru (PhD) unvanını aldım. Bu süre içinde cerrahi operasyonları bizzat gerçekleştirerek yüksek düzeyde deneyim kazandım. Yine bu dönemde Almanya, Hollanda ve birçok ülkede klinik ve bilimsel çalışmalara katıldım; Berlin Freie Üniversitesi’nde Medical Training kursuna dahil olarak küçük hayvan cerrahisi alanındaki bilgi ve becerilerimi geliştirdim. Doktora sonrasında Ankara Üniversitesi’nde doktora sonrası (post-doktoral) proje ve çalışmalar yürüttüm. 2017 yılında KKTC Yakın Doğu Üniversitesi’ne geçiş yaparak bilgi ve becerilerimi veteriner hekim adaylarıyla paylaştım; aktif olarak cerrahi operasyonları yönetirken lisans düzeyinde Travmatoloji ve Ortopedik Cerrahi dersini hem İngilizce hem de Türkçe olarak verdim. Uzm. Dr. Soner Çağatay olarak 20 seneyi aşkın mesleki tecrübem ile Antalya Konyaaltı Liman Mahallesi’ndeki PhD’s Veteriner Kliniği’nde hizmet vermeye devam ediyorum."
   },
   "contact": {
     "title": "İletişime Geçin",
