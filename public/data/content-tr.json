@@ -140,8 +140,8 @@
     "subtitle": "Sorularınız için bize ulaşmaktan çekinmeyin.",
     "workingHours": {
       "title": "Çalışma Saatleri",
-      "weekdays": "10:00 - 20:00",
-      "weekend": "13:00 - 19:00"
+      "weekdays": "10:00 - 23:00",
+      "weekend": "13:00 - 18:00"
     }
   },
   "publications": {

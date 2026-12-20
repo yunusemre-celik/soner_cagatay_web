@@ -91,8 +91,7 @@ function updateLangUI(lang) {
 
 // --- DİL DEĞİŞTİRME FONKSİYONU ---
 window.changeLanguage = function(lang) {
-  if (!SUPPORTED_LANGS.includes(lang)) return;
-  if (currentLang === lang && !isHomePage) return;
+  if (!SUPPORTED_LANGS.includes(lang) || !isHomePage || currentLang === lang) return;
 
   currentLang = lang;
   localStorage.setItem('siteLang', lang);
@@ -335,8 +334,8 @@ function renderPage(data) {
 
   if (data.contact.workingHours) {
     updateElement('hours-title', data.contact.workingHours.title);
-    const prefixWeekdays = currentLang === 'ru' ? 'Будни: ' : (currentLang === 'en' ? 'Weekdays: ' : 'Hafta İçi: ');
-    const prefixWeekend = currentLang === 'ru' ? 'Выходные: ' : (currentLang === 'en' ? 'Weekend: ' : 'Hafta Sonu: ');
+    const prefixWeekdays = currentLang === 'ru' ? 'Пн - Сб: ' : (currentLang === 'en' ? 'Mon - Sat: ' : 'Pazartesi - Cumartesi: ');
+    const prefixWeekend = currentLang === 'ru' ? 'Воскресенье: ' : (currentLang === 'en' ? 'Sunday: ' : 'Pazar: ');
 
     updateElement('hours-weekdays', `${prefixWeekdays}${data.contact.workingHours.weekdays}`);
     updateElement('hours-weekend', `${prefixWeekend}${data.contact.workingHours.weekend}`);
@@ -445,9 +444,35 @@ function initMobileMenu() {
   }
 }
 
+// --- GA4 DÖNÜŞÜM TAKİBİ ---
+function trackEvent(eventName, params = {}) {
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', eventName, params);
+  }
+}
+
+function initConversionTracking() {
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href]');
+    if (!link) return;
+    const href = link.getAttribute('href') || '';
+
+    if (href.startsWith('tel:')) {
+      trackEvent('phone_click', { event_category: 'contact', link_url: href });
+    } else if (href.includes('wa.me')) {
+      trackEvent('whatsapp_click', { event_category: 'contact', link_url: href });
+    } else if (href.startsWith('mailto:')) {
+      trackEvent('email_click', { event_category: 'contact' });
+    } else if (href.includes('google.com/maps') || href.includes('maps.google.com')) {
+      trackEvent('maps_click', { event_category: 'contact', link_url: href });
+    }
+  });
+}
+
 // --- BAŞLAT ---
 document.addEventListener('DOMContentLoaded', () => {
   initMobileMenu();
+  initConversionTracking();
   updateElement('current-year', new Date().getFullYear());
 
   if (!isHomePage) {
